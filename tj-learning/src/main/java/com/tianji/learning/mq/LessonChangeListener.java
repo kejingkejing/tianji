@@ -3,6 +3,9 @@ package com.tianji.learning.mq;
 
 import com.tianji.api.dto.trade.OrderBasicDTO;
 import com.tianji.common.constants.MqConstants;
+import com.tianji.common.utils.CollUtils;
+import com.tianji.learning.service.ILearningLessonService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.core.ExchangeTypes;
 import org.springframework.amqp.rabbit.annotation.Exchange;
@@ -13,7 +16,10 @@ import org.springframework.stereotype.Component;
 
 @Component
 @Slf4j
+@RequiredArgsConstructor
 public class LessonChangeListener {
+
+    private final ILearningLessonService lessonService;
 
     /**
      * 消费的方法
@@ -26,5 +32,13 @@ public class LessonChangeListener {
     public void addLesson(OrderBasicDTO dto){
         //如果这里面出现异常，他会重试三次，然后扔到死信队列：error.topic
         log.info("购买课程接收到mq消息：{}",dto);
+        //校验dto
+        if(dto==null||dto.getUserId()==null|| CollUtils.isEmpty(dto.getCourseIds())){
+            //说明参数有问题
+            log.error("添加课表收到的消息有问题：{}",dto);
+            return;
+        }
+        lessonService.addLesson(dto.getUserId(),dto.getCourseIds());
     }
+
 }
