@@ -21,4 +21,16 @@ public interface ILearningLessonService extends IService<LearningLesson> {
     void addLesson(Long userId, List<Long> courseIds);
 
     PageDTO<LearningLessonVO> pageQuery(PageQuery query);
+
+    void deleteLessons(Long userId, List<Long> courseIds);
+
+    Long isLessonValid(Long courseId);
+
+    LearningLessonVO getLessonByCourseId(Long courseId);
+
+    Integer countLearningLessonByCourse(Long courseId);
+
+    LearningLessonVO queryNowLesson();
+
+
 }
