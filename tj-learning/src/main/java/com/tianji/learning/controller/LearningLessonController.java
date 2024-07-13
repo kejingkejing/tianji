@@ -5,8 +5,10 @@ import com.tianji.common.domain.dto.PageDTO;
 import com.tianji.common.domain.query.PageQuery;
 import com.tianji.common.utils.CollUtils;
 import com.tianji.common.utils.UserContext;
+import com.tianji.learning.domain.dto.LearningPlanDTO;
 import com.tianji.learning.domain.po.LearningLesson;
 import com.tianji.learning.domain.vo.LearningLessonVO;
+import com.tianji.learning.domain.vo.LearningPlanPageVO;
 import com.tianji.learning.enums.LessonStatus;
 import com.tianji.learning.service.ILearningLessonService;
 import lombok.RequiredArgsConstructor;
@@ -78,8 +80,32 @@ public class LearningLessonController {
         return lessonService.countLearningLessonByCourse(courseId);
     }
 
+    /**
+     * 查询正在学习的课表
+     * @return
+     */
     @GetMapping("/now")
     public LearningLessonVO queryNowLesson(){
         return lessonService.queryNowLesson();
+    }
+
+    /**
+     * 新增学习计划
+     */
+    @PostMapping("/plans")
+    public void addPlans(@RequestBody LearningPlanDTO dto){
+
+        lessonService.addPlans(dto);
+
+    }
+
+    /**
+     * 分页查询我的学习计划
+     * @param query
+     * @return
+     */
+    @GetMapping("/plans")
+    public LearningPlanPageVO queryPagePlans(PageQuery query){
+        return lessonService.queryPagePlans(query);
     }
 }
