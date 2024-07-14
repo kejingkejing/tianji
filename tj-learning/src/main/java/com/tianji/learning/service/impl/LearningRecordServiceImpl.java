@@ -145,7 +145,6 @@ public class LearningRecordServiceImpl extends ServiceImpl<LearningRecordMapper,
         }
         //isFirst为true：update learning_record set moment = ?, finished = true,finish_time = ? where id = ?
         //isFirst为false：update learning_record set moment = ? where id = ?
-
         return isFirst;
     }
 

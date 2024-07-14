@@ -33,4 +33,6 @@ public class QuestionVO {
     private Long chapterId;
     @ApiModelProperty("小节id")
     private Long sectionId;
+
+    private String description;
 }
