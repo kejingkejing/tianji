@@ -1,6 +1,7 @@
 package com.tianji.learning.service.impl;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.tianji.api.client.remark.RemarkClient;
 import com.tianji.api.client.user.UserClient;
 import com.tianji.api.dto.user.UserDTO;
 import com.tianji.common.domain.dto.PageDTO;
@@ -38,6 +39,7 @@ import java.util.stream.Collectors;
 public class InteractionReplyServiceImpl extends ServiceImpl<InteractionReplyMapper, InteractionReply> implements IInteractionReplyService {
     private final IInteractionQuestionService questionService;
     private final UserClient userClient;
+    private final RemarkClient remarkClient;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -109,9 +111,9 @@ public class InteractionReplyServiceImpl extends ServiceImpl<InteractionReplyMap
             replyMap = replyList.stream().collect(Collectors.toMap(InteractionReply::getId,r->r));
         }
 
-        //查询是否点赞过
-        List<Long> replyIdList = records.stream().map(InteractionReply::getId).collect(Collectors.toList());
-
+        //处理点赞
+        List<Long> replyIds = records.stream().map(InteractionReply::getId).collect(Collectors.toList());
+        List<Long> likedList = remarkClient.queryLikedList(replyIds);
         //转成vo
         //转换的过程中最复杂的就是要考虑评论回复的那个评论是否匿名
         List<ReplyVO> voList = new ArrayList<>(records.size());
@@ -127,8 +129,9 @@ public class InteractionReplyServiceImpl extends ServiceImpl<InteractionReplyMap
                 vo.setUserType(user.getType());
             }
             //liked点赞内容先不管
-            //TODO 点赞
-            //vo.setLiked();
+            //点赞
+            boolean liked = likedList.contains(record.getId());//包含
+            vo.setLiked(liked);
             //只有targetReplyId不为空才证明是回复评论的评论
             if(record.getTargetReplyId()!=null){
                 //用户名，得从targetUserId里找
