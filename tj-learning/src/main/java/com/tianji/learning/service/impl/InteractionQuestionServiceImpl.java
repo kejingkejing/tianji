@@ -30,6 +30,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -53,7 +54,7 @@ public class InteractionQuestionServiceImpl extends ServiceImpl<InteractionQuest
     private final CategoryCache categoryCache;
 
     @Override
-    public void addQuestion(QuestionFormDTO dto) {
+    public void addQuestion( QuestionFormDTO dto) {
         //保存到数据库，对字段
         InteractionQuestion question = BeanUtils.copyBean(dto,InteractionQuestion.class);
         question.setUserId(UserContext.getUser());

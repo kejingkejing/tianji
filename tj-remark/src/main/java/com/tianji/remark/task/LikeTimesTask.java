@@ -31,8 +31,10 @@ public class LikeTimesTask {
     /**
      * 定时任务的执行间隔，执行周期
      */
-    @Scheduled(fixedDelay = 1000*30L)//间隔多少秒执行一次
+    @Scheduled(fixedDelay = 1000*5L)//间隔多少秒执行一次
     public void likeTimesChange(){
+        System.out.println("///////");
+        log.info("5");
         //首先取出对应的类型的数据，然后发送对应的mq消息
         for (String type : LIKED_TYPES) {
             String key = RedisConstants.LIKED_TIMES + type;
