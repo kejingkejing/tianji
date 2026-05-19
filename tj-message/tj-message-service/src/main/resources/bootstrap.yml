@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: message-service
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      server-addr: ${NACOS_ADDR:192.168.101.68:8848}
+      discovery:
+        namespace: ${NACOS_NAMESPACE:f923fb34-cb0a-4c06-8fca-ad61ea61a3f0}
+        group: DEFAULT_GROUP
+      config:
+        namespace: ${NACOS_NAMESPACE:f923fb34-cb0a-4c06-8fca-ad61ea61a3f0}
+        group: DEFAULT_GROUP
+        file-extension: yml
+  mvc:
+    pathmatch:
+      matching-strategy: ANT_PATH_MATCHER
+  jackson:
+    default-property-inclusion: non_null
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    db-config:
+      insert-strategy: not_null
+tj:
+  ignore:
+    paths:
+      - /users/{id}
+      - /users/{id}/type
+      - /users/ids
+      - GET:/users/{id}
+      - /users/{id}/type
+      - /users/ids
+  jdbc:
+    database: tj_message
+  sms:
+    ali:
+      accessId: ${ALI_ACCESS_ID:your-access-id}
+      accessSecret: ${ALI_ACCESS_SECRET:your-access-secret}
