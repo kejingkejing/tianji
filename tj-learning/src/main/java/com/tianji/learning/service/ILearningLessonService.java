@@ -38,4 +38,6 @@ public interface ILearningLessonService extends IService<LearningLesson> {
     void addPlans(LearningPlanDTO dto);
 
     LearningPlanPageVO queryPagePlans(PageQuery query);
+
+    LearningLesson queryByUserAndCourseId(Long userId, Long courseId);
 }

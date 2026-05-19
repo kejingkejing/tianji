@@ -4,6 +4,7 @@ import com.tianji.api.dto.leanring.LearningLessonDTO;
 import com.tianji.learning.domain.dto.LearningRecordFormDTO;
 import com.tianji.learning.domain.po.LearningRecord;
 import com.baomidou.mybatisplus.extension.service.IService;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * <p>
@@ -19,4 +20,6 @@ public interface ILearningRecordService extends IService<LearningRecord> {
 
     void addRecords(LearningRecordFormDTO dto);
 
+    @Transactional
+    void addLearningRecord(LearningRecordFormDTO recordDTO);
 }

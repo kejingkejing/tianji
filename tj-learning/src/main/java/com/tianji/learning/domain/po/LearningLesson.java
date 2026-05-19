@@ -90,4 +90,7 @@ public class LearningLesson implements Serializable {
     private LocalDateTime updateTime;
 
 
+    public Object getFinishTime() {
+        return null;
+    }
 }

@@ -22,7 +22,7 @@
         <module>tj-trade</module>
         <module>tj-exam</module>
         <module>tj-data</module>
-        <module>tj-remark</module>
+<!--        <module>tj-remark</module>-->
     </modules>
     <packaging>pom</packaging>
 
@@ -113,11 +113,11 @@
                 <artifactId>aliyun-java-sdk-kms</artifactId>
                 <version>${ali.sdk.kms.version}</version>
             </dependency>
-            <dependency>
-                <groupId>com.alipay.sdk</groupId>
-                <artifactId>alipay-sdk-java</artifactId>
-                <version>${ali.sdk.pay.version}</version>
-            </dependency>
+<!--            <dependency>-->
+<!--                <groupId>com.alipay.sdk</groupId>-->
+<!--                <artifactId>alipay-sdk-java</artifactId>-->
+<!--                <version>${ali.sdk.pay.version}</version>-->
+<!--            </dependency>-->
             <!--阿里云OSS的SDK-->
             <dependency>
                 <groupId>com.aliyun.oss</groupId>
@@ -133,7 +133,7 @@
             <dependency>
                 <groupId>org.aspectj</groupId>
                 <artifactId>aspectjweaver</artifactId>
-                <version>${aspectj.version}</version>
+                <version>1.9.7</version>
             </dependency>
             <!--腾讯cos-->
             <dependency>
@@ -173,6 +173,15 @@
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-bootstrap</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
     </dependencies>
 
